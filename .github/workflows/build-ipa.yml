@@ -40,7 +40,7 @@ jobs:
   build-ios-ipa:
     name: Xcode Test, Build arm64 IPA & Publish Release
     needs: test-core
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
