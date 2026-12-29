@@ -1,0 +1,128 @@
+name: Test & Build iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-core:
+    name: Unit Tests & Offline Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Verify 100% offline asset bundle (no external URLs in www)
+        run: |
+          test -f www/index.html
+          test -f www/css/app.css
+          test -f www/js/main.js
+          if grep -rnE "https?://" www/index.html www/css/ www/js/; then
+            echo "ERROR: External URL detected in offline bundle!"
+            exit 1
+          fi
+          echo "Verified: 100% offline bundle with zero external network dependencies."
+
+  build-ios-ipa:
+    name: Xcode Test, Build arm64 IPA & Publish Release
+    needs: test-core
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec ios/project.yml --project ios
+
+      - name: Run XCTest on iOS Simulator
+        run: |
+          SIM_ID=$(xcrun simctl list devices available iPhone --json | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; sims=[x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x.get('isAvailable') and 'iPhone' in x.get('name','')]; print(sims[0] if sims else '')")
+          echo "Using iOS Simulator UDID: $SIM_ID"
+          test -n "$SIM_ID"
+          xcodebuild test \
+            -project ios/PocketArcade.xcodeproj \
+            -scheme PocketArcade \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build arm64 Release iOS App
+        run: |
+          xcodebuild build \
+            -project ios/PocketArcade.xcodeproj \
+            -scheme PocketArcade \
+            -configuration Release \
+            -sdk iphoneos \
+            -arch arm64 \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package & Verify PocketArcade.ipa
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/PocketArcade.app"
+          test -d "$APP_PATH"
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/
+          (cd build/ipa && zip -qr ../PocketArcade.ipa Payload)
+
+          echo "--- Verifying Mach-O arm64 binary ---"
+          file "build/ipa/Payload/PocketArcade.app/PocketArcade" | grep -q "arm64"
+
+          echo "--- Verifying IPA contents ---"
+          unzip -l build/PocketArcade.ipa | grep -q "Payload/PocketArcade.app/Info.plist"
+          unzip -l build/PocketArcade.ipa | grep -q "Payload/PocketArcade.app/www/index.html"
+          unzip -l build/PocketArcade.ipa | grep -q "Payload/PocketArcade.app/www/js/games/clicker.js"
+          unzip -l build/PocketArcade.ipa | grep -q "Payload/PocketArcade.app/www/js/games/tycoon.js"
+          ls -lh build/PocketArcade.ipa
+
+      - name: Upload IPA Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PocketArcade-iOS-IPA
+          path: build/PocketArcade.ipa
+          retention-days: 90
+
+      - name: Publish PocketArcade.ipa to GitHub Release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0"
+          NOTES="PocketArcade v1.0.0 — 7-in-1 100% Offline iOS Arcade Suite (arm64 unsigned .ipa).
+
+          Includes 7 complete offline games:
+          - AstroTap (Cosmic Core Clicker + Fever Overdrive + Nova Prestige)
+          - HexaMerge 2048 (4x4 Sliding Tile Puzzle + Undo + Endless Mode)
+          - Prism Match (10x10 Block-Blast Puzzle + Multi-Line Combos)
+          - StarViper (60fps Space Shooter + Boss Waves + Nova Bombs)
+          - Orbit Miner (Automated Space Mining Idle + 5 Sectors + 24h Offline Earnings)
+          - Bistro Tycoon (6 Street-Food Stations + Managers + VIP Rush + Franchises)
+          - Neon Reflex (High-Speed 3-Lane Arcade Runner)
+
+          Install via AltStore, SideStore, Sideloadly, TrollStore, or Xcode."
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" build/PocketArcade.ipa --clobber
+          else
+            gh release create "$TAG" build/PocketArcade.ipa \
+              --title "PocketArcade v1.0.0 (iOS IPA)" \
+              --notes "$NOTES"
+          fi

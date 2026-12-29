@@ -1,0 +1,23 @@
+{
+  "name": "pocket-arcade",
+  "version": "1.0.0",
+  "description": "PocketArcade — 7-in-1 100% Offline iOS & Web Arcade Suite (Clicker, Puzzles, Space Shooter, Idle Miner, Tycoon, Reflex Runner)",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:unit",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:e2e": "node tests/e2e/arcade.spec.mjs",
+    "serve": "python3 -m http.server 8080 --directory www"
+  },
+  "keywords": [
+    "ios",
+    "ipa",
+    "offline-game",
+    "arcade",
+    "clicker",
+    "puzzle",
+    "shooter",
+    "idle",
+    "tycoon"
+  ]
+}

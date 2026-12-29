@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#111317" />
+  <meta name="description" content="PocketArcade — 7-in-1 100% Offline iOS Arcade Game Suite featuring Clicker, 2048, Block Blast, Space Shooter, Idle Mining, Bistro Tycoon, and Reflex Runner." />
+  <title>PocketArcade — Offline Multi-Game Suite</title>
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-left">
+        <button type="button" class="icon-btn hidden" id="nav-back" aria-label="Back to Hub">‹ Hub</button>
+        <span class="brand-title" id="nav-title">POCKETARCADE</span>
+      </div>
+      <div class="top-right">
+        <div class="ticket-pill" title="Arcade Tickets">
+          <span>🎟️</span>
+          <strong id="nav-tickets">0</strong>
+        </div>
+        <button type="button" class="icon-btn" id="nav-trophies" aria-label="Trophies">
+          🏆 <span id="nav-trophy-count">0/21</span>
+        </button>
+        <button type="button" class="icon-btn" id="nav-settings" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main class="app-view" id="app-view" aria-live="polite"></main>
+
+    <div class="toast-host" id="toast-host" aria-live="assertive"></div>
+
+    <div class="modal-backdrop hidden" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2 id="modal-title">Modal</h2>
+          <button type="button" class="icon-btn" id="modal-close" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Offline Engine -->
+  <script src="js/engine/format.js"></script>
+  <script src="js/engine/storage.js"></script>
+  <script src="js/engine/sfx.js"></script>
+  <script src="js/engine/achievements.js"></script>
+  <script src="js/engine/router.js"></script>
+
+  <!-- 7 Complete Offline Games -->
+  <script src="js/games/clicker.js"></script>
+  <script src="js/games/puzzle2048.js"></script>
+  <script src="js/games/blockblast.js"></script>
+  <script src="js/games/shooter.js"></script>
+  <script src="js/games/idle.js"></script>
+  <script src="js/games/tycoon.js"></script>
+  <script src="js/games/reflex.js"></script>
+
+  <!-- Arcade Hub Bootstrap -->
+  <script src="js/main.js"></script>
+</body>
+</html>
