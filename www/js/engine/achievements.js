@@ -38,7 +38,13 @@
     // Neon Reflex & Global
     { id: 'ref_500', game: 'reflex', title: 'Velocity Rush', desc: 'Reach 500m in Neon Reflex', tickets: 40, icon: '🏎️' },
     { id: 'hub_explorer', game: 'global', title: 'Arcade Explorer', desc: 'Play 4 different games in PocketArcade', tickets: 50, icon: '🕹️' },
-    { id: 'hub_tickets500', game: 'global', title: 'High Roller', desc: 'Accumulate 500 Arcade Tickets', tickets: 100, icon: '🎟️' }
+    { id: 'hub_tickets500', game: 'global', title: 'High Roller', desc: 'Accumulate 500 Arcade Tickets', tickets: 100, icon: '🎟️' },
+
+    // Emulation Lair (v2.0)
+    { id: 'emu_first_boot', game: 'lair', title: 'Retro Reboot', desc: 'Boot a cartridge in the Emulation Lair', tickets: 35, icon: '📺' },
+    { id: 'emu_savestate', game: 'lair', title: 'Time Capsule', desc: 'Save a state inside any emulator', tickets: 30, icon: '💾' },
+    { id: 'emu_collector', game: 'lair', title: 'Console Hopper', desc: 'Play 3 different emulated systems', tickets: 75, icon: '🎮' },
+    { id: 'emu_import', game: 'lair', title: 'ROM Archivist', desc: 'Import a custom ROM into the offline vault', tickets: 60, icon: '📼' }
   ];
 
   const listeners = [];

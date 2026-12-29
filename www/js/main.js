@@ -205,6 +205,9 @@
     if (cur === 'hub') {
       backBtn.classList.add('hidden');
       titleEl.textContent = 'POCKETARCADE';
+    } else if (cur === 'lair') {
+      backBtn.classList.remove('hidden');
+      titleEl.textContent = 'EMULATION LAIR';
     } else {
       backBtn.classList.remove('hidden');
       const item = CATALOG.find((c) => c.id === cur);
@@ -225,13 +228,25 @@
         <div class="hub-screen">
           <section class="hub-hero">
             <div class="hero-copy">
-              <h1>7 Games. Zero Wi-Fi.</h1>
-              <p>Offline clicker, puzzles, shooter, idle mining, tycoon & reflex runner — all saving locally on your device.</p>
+              <h1>7 Games + Emulation Lair</h1>
+              <p>100% offline arcade games &amp; RetroBat-style No-JIT multi-console emulator suite — zero Wi-Fi or JIT required.</p>
             </div>
             <div class="hero-status">
-              <span class="offline-chip">OFFLINE READY</span>
+              <span class="offline-chip">v2.0 OFFLINE</span>
             </div>
           </section>
+
+          <button type="button" class="lair-feature-card" id="launch-lair">
+            <div class="lair-feature-left">
+              <div class="lair-feature-badges">
+                <span class="rb-badge-nojit">NO-JIT</span>
+                <span class="lair-console-strip">NES • GB/C • P-16 • SMS • 2600 • CHIP-8</span>
+              </div>
+              <h2>📺 Emulation Lair</h2>
+              <p>RetroBat-style console dashboard with 6 pure-JS emulators, 15 built-in homebrew ROMs, custom ROM importer, Save States &amp; CRT shaders.</p>
+            </div>
+            <span class="lair-enter-pill">ENTER ▶</span>
+          </button>
 
           <div class="filter-bar" role="tablist" aria-label="Filter games by genre">
             ${genres.map((g) => `
@@ -259,6 +274,14 @@
           </div>
         </div>
       `;
+
+      const lairBtn = container.querySelector('#launch-lair');
+      if (lairBtn) {
+        lairBtn.addEventListener('click', () => {
+          Router.navigate('lair', document.getElementById('app-view'));
+          renderHeader();
+        });
+      }
 
       container.querySelectorAll('.filter-chip').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -418,6 +441,9 @@
   function boot() {
     Storage.load();
     Router.register('hub', { mount: mountHub });
+    if (PA.EmulationLair) {
+      Router.register('lair', PA.EmulationLair);
+    }
     CATALOG.forEach((item) => Router.register(item.id, item.controller));
 
     Achievements.onUnlock((ach) => {

@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#111317" />
-  <meta name="description" content="PocketArcade — 7-in-1 100% Offline iOS Arcade Game Suite featuring Clicker, 2048, Block Blast, Space Shooter, Idle Mining, Bistro Tycoon, and Reflex Runner." />
-  <title>PocketArcade — Offline Multi-Game Suite</title>
+  <meta name="description" content="PocketArcade 2.0 — 7 Offline Arcade Games + RetroBat-style No-JIT Emulation Lair (NES, Game Boy, Pocket-16, Master System, Atari 2600, CHIP-8)." />
+  <title>PocketArcade 2.0 — Offline Games &amp; Emulation Lair</title>
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="stylesheet" href="css/app.css" />
@@ -25,7 +25,7 @@
           <strong id="nav-tickets">0</strong>
         </div>
         <button type="button" class="icon-btn" id="nav-trophies" aria-label="Trophies">
-          🏆 <span id="nav-trophy-count">0/21</span>
+          🏆 <span id="nav-trophy-count">0/25</span>
         </button>
         <button type="button" class="icon-btn" id="nav-settings" aria-label="Settings">⚙</button>
       </div>
@@ -61,6 +61,18 @@
   <script src="js/games/idle.js"></script>
   <script src="js/games/tycoon.js"></script>
   <script src="js/games/reflex.js"></script>
+
+  <!-- v2.0 No-JIT Emulation Lair (RetroBat Dashboard + 6 Pure-JS Cores) -->
+  <script src="js/emulators/vendor/jsnes.min.js"></script>
+  <script src="js/emulators/rom-vault.js"></script>
+  <script src="js/emulators/cores/nes-core.js"></script>
+  <script src="js/emulators/cores/gb-core.js"></script>
+  <script src="js/emulators/cores/sms-core.js"></script>
+  <script src="js/emulators/cores/a2600-core.js"></script>
+  <script src="js/emulators/cores/chip8-core.js"></script>
+  <script src="js/emulators/cores/pocket16-core.js"></script>
+  <script src="js/emulators/builtin-roms.js"></script>
+  <script src="js/emulators/lair.js"></script>
 
   <!-- Arcade Hub Bootstrap -->
   <script src="js/main.js"></script>

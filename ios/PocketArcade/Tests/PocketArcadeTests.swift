@@ -23,7 +23,17 @@ final class PocketArcadeTests: XCTestCase {
             "js/games/shooter.js",
             "js/games/idle.js",
             "js/games/tycoon.js",
-            "js/games/reflex.js"
+            "js/games/reflex.js",
+            "js/emulators/vendor/jsnes.min.js",
+            "js/emulators/rom-vault.js",
+            "js/emulators/builtin-roms.js",
+            "js/emulators/lair.js",
+            "js/emulators/cores/nes-core.js",
+            "js/emulators/cores/gb-core.js",
+            "js/emulators/cores/sms-core.js",
+            "js/emulators/cores/a2600-core.js",
+            "js/emulators/cores/chip8-core.js",
+            "js/emulators/cores/pocket16-core.js"
         ]
         for rel in requiredFiles {
             let path = www.appendingPathComponent(rel).path

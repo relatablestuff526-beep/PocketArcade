@@ -163,6 +163,12 @@
     if (!Number.isFinite(amount) || amount <= 0) return state.tickets;
     state.tickets = Math.floor(state.tickets + amount);
     save();
+    if (typeof root.document !== 'undefined') {
+      const el = root.document.getElementById('nav-tickets');
+      if (el && root.PA && root.PA.Format) {
+        el.textContent = root.PA.Format.number(state.tickets);
+      }
+    }
     return state.tickets;
   }
 

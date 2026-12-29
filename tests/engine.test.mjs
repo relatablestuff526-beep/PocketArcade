@@ -57,5 +57,5 @@ test('Achievements unlock once and award Arcade Tickets', () => {
   assert.equal(Achievements.unlock('click_100'), false); // idempotent
   assert.equal(Storage.getState().tickets, initialTickets + 25);
   assert.equal(Achievements.getProgress().count, 1);
-  assert.equal(Achievements.getProgress().total, 21);
+  assert.equal(Achievements.getProgress().total, 25);
 });

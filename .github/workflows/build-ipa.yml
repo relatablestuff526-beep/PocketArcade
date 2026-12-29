@@ -90,39 +90,48 @@ jobs:
           unzip -l build/PocketArcade.ipa | grep -q "Payload/PocketArcade.app/Info.plist"
           unzip -l build/PocketArcade.ipa | grep -q "Payload/PocketArcade.app/www/index.html"
           unzip -l build/PocketArcade.ipa | grep -q "Payload/PocketArcade.app/www/js/games/clicker.js"
-          unzip -l build/PocketArcade.ipa | grep -q "Payload/PocketArcade.app/www/js/games/tycoon.js"
-          ls -lh build/PocketArcade.ipa
+          unzip -l build/PocketArcade.ipa | grep -q "Payload/PocketArcade.app/www/js/emulators/lair.js"
+          unzip -l build/PocketArcade.ipa | grep -q "Payload/PocketArcade.app/www/js/emulators/vendor/jsnes.min.js"
+          cp build/PocketArcade.ipa build/PocketArcade-v2.0.0.ipa
+          ls -lh build/PocketArcade.ipa build/PocketArcade-v2.0.0.ipa
 
       - name: Upload IPA Workflow Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PocketArcade-iOS-IPA
-          path: build/PocketArcade.ipa
+          name: PocketArcade-v2.0.0-iOS-IPA
+          path: build/PocketArcade-v2.0.0.ipa
           retention-days: 90
 
-      - name: Publish PocketArcade.ipa to GitHub Release
+      - name: Publish PocketArcade v2.0.0 IPA to GitHub Release
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v1.0.0"
-          NOTES="PocketArcade v1.0.0 — 7-in-1 100% Offline iOS Arcade Suite (arm64 unsigned .ipa).
+          TAG="v2.0.0"
+          NOTES="PocketArcade v2.0.0 — Offline Arcade Suite + RetroBat-Style No-JIT Emulation Lair (arm64 unsigned .ipa).
 
-          Includes 7 complete offline games:
-          - AstroTap (Cosmic Core Clicker + Fever Overdrive + Nova Prestige)
-          - HexaMerge 2048 (4x4 Sliding Tile Puzzle + Undo + Endless Mode)
-          - Prism Match (10x10 Block-Blast Puzzle + Multi-Line Combos)
-          - StarViper (60fps Space Shooter + Boss Waves + Nova Bombs)
-          - Orbit Miner (Automated Space Mining Idle + 5 Sectors + 24h Offline Earnings)
-          - Bistro Tycoon (6 Street-Food Stations + Managers + VIP Rush + Franchises)
-          - Neon Reflex (High-Speed 3-Lane Arcade Runner)
+          NEW IN v2.0.0 — EMULATION LAIR (100% NO-JIT):
+          - RetroBat-inspired System Carousel, Box-Art/List Library, Search, Favorites & Recent Games
+          - 6 Pure-JS No-JIT Emulator Cores (works on stock sideloaded iOS with ZERO JIT required):
+            1. NES / Famicom (JSNES 3.1.0 6502 + PPU + APU + Game Genie Cheats + .nes import)
+            2. Game Boy / Game Boy Color (PocketGB LR35902 + 5 LCD Palettes + .gb/.gbc import)
+            3. Pocket-16 Fantasy Console (Chrono Dungeon 16, OutDrive Turbo 16, Star Galaga 16)
+            4. Sega Master System / Game Gear (PocketSMS Z80 + Mode-4 VDP + .sms/.gg import)
+            5. Atari 2600 VCS (Pocket2600 6507 + 128-color NTSC TIA + .a26/.bin import)
+            6. CHIP-8 / Super-CHIP (COSMAC Bytecode VM + 16-key Hex Pad + .ch8/.sc8 import)
+          - 15 Built-in Playable Original Homebrew Cartridges ready out of the box
+          - Offline IndexedDB ROM Vault (import your own ROMs straight from iPhone Files)
+          - 3-Slot Save States per game, 2x Fast-Forward, CRT Scanlines / LCD Grid / Crisp shaders, Multi-Touch Virtual Gamepad, Turbo A & Bluetooth MFi/Xbox/PlayStation controller support!
+
+          PLUS ALL 7 OFFLINE ARCADE GAMES:
+          - AstroTap (Clicker), HexaMerge 2048 (Puzzle), Prism Match (Block Blast), StarViper (Space Shooter), Orbit Miner (Idle), Bistro Tycoon (Tycoon), Neon Reflex (Runner)
 
           Install via AltStore, SideStore, Sideloadly, TrollStore, or Xcode."
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" build/PocketArcade.ipa --clobber
+            gh release upload "$TAG" build/PocketArcade-v2.0.0.ipa build/PocketArcade.ipa --clobber
           else
-            gh release create "$TAG" build/PocketArcade.ipa \
-              --title "PocketArcade v1.0.0 (iOS IPA)" \
+            gh release create "$TAG" build/PocketArcade-v2.0.0.ipa build/PocketArcade.ipa \
+              --title "PocketArcade v2.0.0 — Emulation Lair Update (iOS IPA)" \
               --notes "$NOTES"
           fi
